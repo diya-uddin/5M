@@ -96,6 +96,28 @@
             </div>
         </div>
 
+        <!-- Daily Recovery & Nutrition Checklist -->
+        <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-3 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-semibold text-slate-300 flex items-center space-x-1">
+                    <i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-400"></i>
+                    <span>เช็กลิสต์นอกยิมวันนี้ (โต & ฟื้นตัว)</span>
+                </span>
+                <span id="habit-progress-label" class="text-[10px] font-bold text-slate-400">0/3</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold">
+                <button id="habit-sleep" type="button" class="habit-btn py-2 px-1.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-400 transition flex items-center justify-center space-x-1">
+                    <span>😴 นอน 8 ชม.</span>
+                </button>
+                <button id="habit-protein" type="button" class="habit-btn py-2 px-1.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-400 transition flex items-center justify-center space-x-1">
+                    <span>🥩 โปรตีนถึง</span>
+                </button>
+                <button id="habit-water" type="button" class="habit-btn py-2 px-1.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-400 transition flex items-center justify-center space-x-1">
+                    <span>💧 น้ำ 2 ลิตร</span>
+                </button>
+            </div>
+        </div>
+
         <!-- Top Overview Stats -->
         <div class="grid grid-cols-3 gap-2.5">
             <div class="bg-[#0f172a] border border-slate-800 rounded-2xl p-2.5 text-center shadow-sm">
@@ -156,7 +178,7 @@
                         </div>
 
                         <h2 id="pre-day-title" class="text-lg font-bold text-white mb-1">วันที่ 1 — ไหล่กว้าง & อกบน</h2>
-                        <p id="pre-day-desc" class="text-xs text-slate-400 mb-4">สร้างฐานไหล่ให้กว้างและอกบนเต็มทรง V-Taper ด้วยดัมเบล 4–5 กก.</p>
+                        <p id="pre-day-desc" class="text-xs text-slate-400 mb-4">สร้างฐานไหล่ให้กว้างและอกบนเต็มทรง V-Taper ด้วยดัมเบล 1.6 กก.</p>
 
                         <!-- Progressive Overload Phase Indicator (Auto by Calendar or Manual) -->
                         <div class="mb-3 bg-slate-950/80 p-2.5 rounded-2xl border border-slate-800 flex items-center justify-between">
@@ -268,6 +290,27 @@
                                 <span>วิธีทำและโฟกัสกล้ามเนื้อ</span>
                             </h4>
                             <ul id="ex-instructions" class="space-y-2 text-xs text-slate-300 custom-scrollbar max-h-48 overflow-y-auto pr-1"></ul>
+                        </div>
+
+                        <!-- In-Exercise Hold Timer & Tempo Pacer (for 1.6 kg Time Under Tension) -->
+                        <div class="bg-slate-950/90 border border-slate-800 rounded-2xl p-3 mb-4 space-y-2.5">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[11px] font-semibold text-cyan-300 flex items-center space-x-1">
+                                    <i data-lucide="timer" class="w-3.5 h-3.5"></i>
+                                    <span>ตัวช่วยจับเวลา & จังหวะ (1.6 กก.)</span>
+                                </span>
+                                <span id="tempo-phase-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400">พร้อม</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <button id="btn-hold-timer-toggle" type="button" class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center space-x-1.5 transition">
+                                    <i data-lucide="hourglass" class="w-3.5 h-3.5"></i>
+                                    <span id="hold-timer-btn-text">จับเวลาท่าค้าง (30 วิ)</span>
+                                </button>
+                                <button id="btn-tempo-pacer-toggle" type="button" class="py-2 px-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-center space-x-1.5 transition">
+                                    <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                                    <span id="tempo-btn-text">เปิดนับจังหวะ 1-2-4</span>
+                                </button>
+                            </div>
                         </div>
 
                         <button id="btn-exercise-done" class="w-full py-4 bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-bold text-lg rounded-2xl shadow-lg shadow-emerald-500/25 flex items-center justify-center space-x-2 transition transform active:scale-95">
@@ -400,7 +443,7 @@
                         </div>
                         <div>
                             <h2 class="text-base font-bold text-white">แบบทดสอบร่างกาย (AI)</h2>
-                            <p class="text-[11px] text-slate-400">ใช้น้ำหนักตัว + ดัมเบลขวดน้ำ 4–5 กก.</p>
+                            <p class="text-[11px] text-slate-400">ใช้น้ำหนักตัว + ดัมเบล 1.6 กก.</p>
                         </div>
                     </div>
                     <button id="btn-generate-ai-test" class="px-3 py-1.5 bg-gradient-to-r from-orange-500 to-amber-500 text-slate-950 font-bold rounded-xl text-[11px] shadow transition flex items-center space-x-1">
@@ -424,7 +467,7 @@
 
                     <div class="p-3 bg-slate-950 rounded-2xl border border-slate-800 space-y-1.5">
                         <div class="flex justify-between items-center">
-                            <label class="font-bold text-white text-xs">2. Dumbbell Lateral Hold (กางแขนค้างขวด 4-5 กก.)</label>
+                            <label class="font-bold text-white text-xs">2. Dumbbell Lateral Hold (กางแขนค้างดัมเบล 1.6 กก.)</label>
                             <span class="text-[10px] text-cyan-400">ความอึดไหล่ตัว V (วินาที)</span>
                         </div>
                         <input type="number" id="test-lateral" placeholder="เวลาที่กางค้างระดับไหล่ได้ (วินาที)" min="0" max="300" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-cyan-300 font-bold focus:outline-none">
@@ -548,6 +591,39 @@
                             <span class="text-slate-300">ฟื้นตัวดี</span>
                         </div>
                     </div>
+                </div>
+
+                <!-- Weekly Weight History & Pace Chart -->
+                <div class="bg-slate-950 p-4 rounded-3xl border border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-semibold text-slate-300 flex items-center space-x-1">
+                            <i data-lucide="trending-up" class="w-4 h-4 text-emerald-400"></i>
+                            <span>กราฟน้ำหนักสู่เป้า 56–58 กก.</span>
+                        </h3>
+                        <span id="weight-pace-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-300">เริ่มต้น 54 กก.</span>
+                    </div>
+                    <div id="weight-chart-container" class="w-full h-24 flex items-center justify-center bg-slate-900/60 rounded-2xl p-2 border border-slate-800/80">
+                        <span class="text-[11px] text-slate-500">กด "อัปเดตสัดส่วน" เพื่อบันทึกจุดแรกบนกราฟ</span>
+                    </div>
+                </div>
+
+                <!-- 28-Day Consistency Heatmap & Missed Muscle Nudge -->
+                <div class="bg-slate-950 p-4 rounded-3xl border border-slate-800 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-xs font-semibold text-slate-300 flex items-center space-x-1">
+                            <i data-lucide="calendar-days" class="w-4 h-4 text-cyan-400"></i>
+                            <span>ปฏิทินความสม่ำเสมอ (28 วันล่าสุด)</span>
+                        </h3>
+                        <span id="heatmap-streak-badge" class="text-[10px] font-bold text-amber-400">0 วัน</span>
+                    </div>
+                    <div id="consistency-heatmap-grid" class="grid grid-cols-7 gap-1.5"></div>
+                    <div class="flex items-center justify-between text-[9px] text-slate-400 pt-1">
+                        <span class="flex items-center space-x-1"><span class="w-2 h-2 rounded bg-emerald-500 inline-block"></span><span>ฝึกหลัก</span></span>
+                        <span class="flex items-center space-x-1"><span class="w-2 h-2 rounded bg-cyan-500 inline-block"></span><span>วันเบาๆ</span></span>
+                        <span class="flex items-center space-x-1"><span class="w-2 h-2 rounded bg-rose-500/80 inline-block"></span><span>ข้าม</span></span>
+                        <span class="flex items-center space-x-1"><span class="w-2 h-2 rounded bg-slate-800 inline-block"></span><span>ยังไม่บันทึก</span></span>
+                    </div>
+                    <div id="missed-muscle-nudge" class="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/20 rounded-xl p-2.5 hidden"></div>
                 </div>
 
                 <!-- Comprehensive Body & Progress Analysis -->
@@ -687,10 +763,10 @@
                     { name: "Scapular Wall Slide", sets: 2, reps: "10 ครั้ง", muscle: "จัดระเบียบหลังบน & ไหล่ผึ่งผาย", steps: ["ยืนพิงกำแพง ยกแขนเป็นรูปตัว W แล้วเลื่อนขึ้นเป็นตัว Y", "กดสะบักให้แนบกำแพง ช่วยให้บุคลิกภาพดีขึ้น"] }
                 ],
                 EVENING: [
-                    { name: "Dumbbell Lateral Raise (ช้าๆ คุมจังหวะ)", sets: 4, reps: "15–20 ครั้ง", muscle: "ไหล่ด้านข้าง (สร้างความกว้างตัว V)", steps: ["ถือขวดน้ำ 4–5 กก. ข้างลำตัว โน้มตัวไปหน้านิดเดียว", "กางแขนออกด้านข้างถึงระดับไหล่ ค้างไว้ 1 วินาที", "ค่อยๆ ลดลงช้าๆ 3 วินาที (ขวด 4-5 กก. น้ำหนักนี้กำลังพอดีสำหรับปั้นไหล่ข้าง!)"] },
+                    { name: "Dumbbell Lateral Raise (กางค้าง + ลงช้า 4 วิ)", sets: 4, reps: "20–25 ครั้ง", muscle: "ไหล่ด้านข้าง (สร้างความกว้างตัว V)", steps: ["ถือดัมเบล 1.6 กก. ข้างลำตัว โน้มตัวไปหน้านิดเดียว", "กางแขนออกด้านข้างถึงระดับไหล่ ค้างไว้ 2 วินาทีเต็ม", "ค่อยๆ ลดลงช้าๆ นับ 1-2-3-4 (น้ำหนัก 1.6 กก. เน้นคุมช้าและค้างนานจะโดนไหล่สุดๆ)"] },
                     { name: "Pike Push-up", sets: 3, reps: "8–12 ครั้ง", muscle: "ไหล่หน้า & ไหล่กลาง", steps: ["ตั้งท่าวิดพื้นแล้วโด่งสะโพกขึ้นเป็นรูปตัว V คว่ำ", "งอศอกลดศีรษะลงระหว่างมือ แล้วดันตัวกลับขึ้น"] },
                     { name: "Decline Push-up (พาดเท้าบนเตียง/เก้าอี้)", sets: 3, reps: "10–15 ครั้ง", muscle: "อกส่วนบน (Upper Chest)", steps: ["วางเท้าบนเตียง มือวางบนพื้นกว้างกว่าไหล่เล็กน้อย", "เกร็งแกนกลาง ลดหน้าอกลงใกล้พื้นแล้วดันขึ้น"] },
-                    { name: "Dumbbell Upright Row (จับกว้าง)", sets: 3, reps: "12–15 ครั้ง", muscle: "ไหล่ข้าง & บ่า", steps: ["ถือขวดน้ำสองข้างด้านหน้าต้นขา", "ดึงศอกกางออกด้านข้างขึ้นมาระดับอกบน แล้วลดลงช้าๆ"] }
+                    { name: "Pike Push-up Hold + Shoulder Tap", sets: 3, reps: "10–12 ครั้ง", muscle: "ไหล่หน้า & ไหล่กลาง (ใช้น้ำหนักตัว)", steps: ["ตั้งท่า Pike Push-up ยุบศอกลงครึ่งทางค้าง 2 วินาทีแล้วดันขึ้น", "ต่อด้วยแตะไหล่สลับซ้ายขวา 10 ครั้งเพื่อเพิ่มแรงต้าน"] }
                 ]
             },
             2: {
@@ -701,10 +777,10 @@
                     { name: "Prone Y-T Hold (นอนคว่ำยกแขน)", sets: 2, reps: "ค้าง 20 วิ", muscle: "ปลุกกล้ามเนื้อหลังบน", steps: ["นอนคว่ำบนเสื่อ ยกอกขึ้นเล็กน้อย กางแขนเป็นตัว Y แล้วค้างไว้", "บีบสะบักเข้าหากันเบาๆ"] }
                 ],
                 EVENING: [
-                    { name: "One-arm Dumbbell Row (ดึงเข้าสะโพก)", sets: 4, reps: "12–15 ครั้ง/ข้าง", muscle: "ปีกหลัง (Lats) & ความหนาหลัง", steps: ["ใช้มือหนึ่งยันเก้าอี้ หลังตรงขนานพื้น", "ดึงขวดน้ำ 4-5 กก. เฉียงไปทางสะโพก (ไม่ใช่ดึงขึ้นตรงๆ) เพื่อโดนปีกเต็มๆ", "บีบค้าง 1 วิ แล้วผ่อนลงช้าๆ 3 วินาที"] },
+                    { name: "Towel / Doorway Row + 1.6kg Row Superset", sets: 4, reps: "12 + 15 ครั้ง", muscle: "ปีกหลัง (Lats) & ความหนาหลัง", steps: ["ดึงตัวกับขอบประตูหรือผ้าที่มั่นคง 12 ครั้ง (ใช้น้ำหนักตัว)", "ต่อทันทีด้วย One-arm Dumbbell Row 1.6 กก. ดึงเข้าสะโพกบีบค้าง 2 วิอีกข้างละ 15 ครั้ง"] },
                     { name: "Prone Reverse Snow Angel", sets: 3, reps: "12–15 ครั้ง", muscle: "หลังบน & สะบัก", steps: ["นอนคว่ำ ยกแขนลอยจากพื้นเล็กน้อย", "วาดแขนจากเหนือศีรษะอ้อมมาข้างสะโพกช้าๆ"] },
-                    { name: "Dumbbell Pullover (ถือ 2 ขวดคู่ = 8–10 กก.)", sets: 3, reps: "12–15 ครั้ง", muscle: "ยืดและขยายปีกหลัง (Lats) + อก", steps: ["นอนหงายชันเข่า ถือขวดน้ำ 2 ขวดประกบกันเหนืออก", "ค่อยๆ ลดแขนเหยียดตึงไปด้านหลังศีรษะจนรู้สึกตึงปีกหลัง ค้าง 1 วิ แล้วดึงกลับ"] },
-                    { name: "Dumbbell Curl + Hammer Curl (Superset)", sets: 3, reps: "10 + 10 ครั้ง", muscle: "หน้าแขน & ปลายแขน", steps: ["ยก Dumbbell Curl 10 ครั้ง แล้วต่อด้วย Hammer Curl ทันที 10 ครั้งโดยไม่พัก", "ช่วยให้น้ำหนัก 4-5 กก. สร้างความล้าและกระตุ้นกล้ามแขนโตได้ดีมาก"] }
+                    { name: "Dumbbell Pullover (ถือคู่ 3.2 กก. ช้าๆ)", sets: 3, reps: "18–20 ครั้ง", muscle: "ยืดและขยายปีกหลัง (Lats) + อก", steps: ["นอนหงายชันเข่า ถือดัมเบล 1.6 กก. สองอันประกบกันเหนืออก (รวม 3.2 กก.)", "ค่อยๆ ลดแขนเหยียดตึงไปด้านหลังศีรษะช้าๆ ค้าง 2 วิ แล้วเกร็งปีกหลังดึงกลับ"] },
+                    { name: "High-Rep Curl + Hammer Curl (1.6 กก. ไม่พัก)", sets: 3, reps: "20 + 20 ครั้ง", muscle: "หน้าแขน & ปลายแขน", steps: ["ยก Dumbbell Curl 20 ครั้ง (ลดลงช้า 3 วิ) แล้วต่อด้วย Hammer Curl ทันที 20 ครั้ง", "น้ำหนัก 1.6 กก. เน้นจำนวนครั้งสูงและไม่พักระหว่าง 2 ท่าเพื่อปั๊มแขนให้ล้าเต็มที่"] }
                 ]
             },
             3: {
@@ -715,8 +791,8 @@
                     { name: "Standing Calf Raise", sets: 2, reps: "20 ครั้ง", muscle: "กล้ามเนื้อน่อง", steps: ["เขย่งปลายเท้าขึ้นช้าๆ ค้าง 1 วิ แล้วลดลง"] }
                 ],
                 EVENING: [
-                    { name: "Bulgarian Split Squat (ถือขวดน้ำ 2 ข้าง)", sets: 4, reps: "10–12 ครั้ง/ข้าง", muscle: "ต้นขาหน้า & ก้น (หนักเทียบเท่าเวทยิม)", steps: ["พาดหลังเท้าข้างหนึ่งไว้บนเก้าอี้หรือเตียง ก้าวอีกข้างไปข้างหน้า", "ถือขวดน้ำ 4-5 กก. สองมือ ย่อตัวลงตรงๆ จนเข่าหลังเกือบแตะพื้นแล้วดันขึ้น"] },
-                    { name: "Goblet Squat (ถือขวดน้ำชิดอก)", sets: 3, reps: "15–20 ครั้ง", muscle: "ต้นขา & แกนกลาง", steps: ["ประคองขวดน้ำไว้หน้าอก ย่อตัวลงลึกที่สุดเท่าที่หลังไม่โค้ง", "ลดลง 3 วินาที ดันขึ้น 1 วินาที"] },
+                    { name: "Bulgarian Split Squat (ลงช้า 3 วิ + ค้างล่าง 1 วิ)", sets: 4, reps: "15 ครั้ง/ข้าง", muscle: "ต้นขาหน้า & ก้น", steps: ["พาดหลังเท้าข้างหนึ่งไว้บนเตียง/เก้าอี้ ถือดัมเบล 1.6 กก. สองมือ", "ย่อตัวลงช้าๆ 3 วินาที ค้างจุดต่ำสุด 1 วินาที แล้วดันขึ้น (เน้นจังหวะช้าแทนน้ำหนักที่เบาลง)"] },
+                    { name: "1.5-Rep Squat + Jump Squat", sets: 3, reps: "15 + 8 ครั้ง", muscle: "ต้นขา & ความอึดเดินเที่ยว", steps: ["ถือดัมเบล 1.6 กก. ชิดอก ย่อสุด-ขึ้นครึ่ง-ย่อสุด-ขึ้นเต็ม (นับ 1 ครั้ง) ทำ 15 ครั้ง", "ต่อด้วย Jump Squat เบาๆ 8 ครั้งเพื่อกระตุ้นกล้ามขา"] },
                     { name: "Single-leg Glute Bridge", sets: 3, reps: "12–15 ครั้ง/ข้าง", muscle: "หลังขา & สะโพก", steps: ["นอนหงาย ชันเข่าข้างหนึ่ง อีกข้างเหยียดตรง ดันสะโพกขึ้นด้วยส้นเท้า"] },
                     { name: "Marching / Low-Impact Endurance", sets: 3, reps: "45 วินาที", muscle: "ความอึดหัวใจและปอด (Stamina)", steps: ["ยกเข่าสลับเร็วต่อเนื่อง 45 วินาที พัก 15 วินาที", "ช่วยเพิ่มแรงอึดเวลาเดินเที่ยวทั้งวันไม่เหนื่อยง่าย"] }
                 ]
@@ -729,10 +805,10 @@
                     { name: "Dead Bug", sets: 2, reps: "10 ครั้ง/ข้าง", muscle: "แกนกลางลำตัว", steps: ["นอนหงาย ชูแขนและงอเข่า 90 องศา สลับเหยียดแขน-ขาตรงข้ามช้าๆ"] }
                 ],
                 EVENING: [
-                    { name: "Leg Raise (ช้าๆ หลังติดพื้น)", sets: 3, reps: "12–15 ครั้ง", muscle: "หน้าท้องส่วนล่าง", steps: ["นอนหงาย กดหลังล่างติดพื้น ยกขาคู่ขึ้นและค่อยๆ ลดลงช้าๆ"] },
+                    { name: "Reverse Crunch (งอเข่าม้วนสะโพก)", sets: 3, reps: "15–20 ครั้ง", muscle: "หน้าท้องส่วนล่าง (โดนตรงจุดไม่ปวดขา)", steps: ["นอนหงาย งอเข่า 90 องศา กดหลังล่างติดพื้น", "ออกแรงหน้าท้องม้วนสะโพกลอยจากพื้นเข้าหาอกช้าๆ เป่าลมออกสุด"] },
                     { name: "Side Plank Hip Dip", sets: 3, reps: "12–15 ครั้ง/ข้าง", muscle: "ข้างลำตัว (ลดห่วงยางเอว)", steps: ["ตั้งท่า Side Plank แล้วลดสะโพกแตะพื้นเบาๆ แล้วยกขึ้นสุด"] },
                     { name: "Bicycle Crunch (คุมจังหวะ)", sets: 3, reps: "30 วินาที", muscle: "กล้ามท้องคมชัด", steps: ["บิดศอกแตะเข่าตรงข้ามช้าๆ เน้นเกร็งหน้าท้อง"] },
-                    { name: "Overhead Triceps Extension + Diamond Push-up", sets: 3, reps: "12 + 8 ครั้ง", muscle: "หลังแขน (ทำให้แขนดูใหญ่)", steps: ["ถือขวดน้ำเหนือศีรษะเหยียดหลังแขน 12 ครั้ง ต่อด้วย Diamond Push-up ทันที 8 ครั้ง"] }
+                    { name: "Diamond Push-up + Overhead Extension (ถือคู่ 3.2 กก.)", sets: 3, reps: "10 + 18 ครั้ง", muscle: "หลังแขน (ทำให้แขนดูใหญ่)", steps: ["ทำ Diamond Push-up 10 ครั้งก่อนให้หลังแขนล้า", "ต่อทันทีด้วยถือดัมเบล 1.6 กก. คู่กัน (3.2 กก.) เหยียดหลังแขนเหนือศีรษะ 18 ครั้ง"] }
                 ]
             },
             5: {
@@ -744,8 +820,8 @@
                 ],
                 EVENING: [
                     { name: "Slow Tempo Push-up (ลง 3 วิ ขึ้น 1 วิ)", sets: 4, reps: "10–15 ครั้ง", muscle: "กล้ามเนื้ออกทั้งหมด", steps: ["ลดหน้าอกลงช้าๆ นับ 1-2-3 แล้วดันตัวขึ้นแรงๆ"] },
-                    { name: "Bent-over Rear Delt Fly", sets: 4, reps: "15–20 ครั้ง", muscle: "ไหล่ด้านหลัง (ทำให้ไหล่กลมสวย)", steps: ["โน้มตัวไปข้างหน้าเกือบขนานพื้น กางขวดน้ำออกด้านข้าง", "เน้นดึงด้วยหัวไหล่ด้านหลัง"] },
-                    { name: "Dumbbell Floor Squeeze Press", sets: 3, reps: "15 ครั้ง", muscle: "ร่องอก & อกกลาง", steps: ["นอนหงาย ถือขวดน้ำ 2 ขวดบีบชนกันไว้ตลอดเวลา แล้วดันขึ้น-ลงเหนืออก"] },
+                    { name: "Bent-over Rear Delt Fly (ค้าง 2 วิ)", sets: 4, reps: "20–25 ครั้ง", muscle: "ไหล่ด้านหลัง (ทำให้ไหล่กลมสวย)", steps: ["โน้มตัวขนานพื้น กางดัมเบล 1.6 กก. ออกด้านข้าง ค้างจุดสูงสุด 2 วินาที", "น้ำหนัก 1.6 กก. เหมาะมากสำหรับท่านี้เพราะคุมไหล่หลังได้แม่นยำ"] },
+                    { name: "Incline / Wide Push-up (เน้นบีบอก)", sets: 3, reps: "15–20 ครั้ง", muscle: "ร่องอก & อกกลาง", steps: ["วิดพื้นวางมือกว้างเล็กน้อย ลดลงช้า 3 วิ ดันขึ้นพร้อมบีบอกเข้าหากัน"] },
                     { name: "Shadow Boxing / Cardio Finisher", sets: 3, reps: "1 นาที", muscle: "เบิร์นไขมัน & ความคล่องตัว", steps: ["ชกลมเร็วๆ สลับเท้า 1 นาที ช่วยให้ระบบหัวใจแข็งแรงและลีนชัด"] }
                 ]
             },
@@ -757,10 +833,10 @@
                     { name: "Plank Hold", sets: 1, reps: "45 วินาที", muscle: "กระตุ้นแกนกลาง", steps: ["เกร็งลำตัวเป็นเส้นตรง หายใจสม่ำเสมอ"] }
                 ],
                 EVENING: [
-                    { name: "Concentration Curl (นั่งชันศอกกับเข่า)", sets: 3, reps: "12–15 ครั้ง/ข้าง", muscle: "ลูกหนูหน้าแขน (Biceps Peak)", steps: ["นั่งเก้าอี้ เอาศอกยันด้านในต้นขา ยกขวดน้ำขึ้นช้าๆ บีบค้าง 2 วิ"] },
-                    { name: "Dumbbell Triceps Kickback", sets: 3, reps: "15 ครั้ง/ข้าง", muscle: "หลังแขนคมชัด", steps: ["โน้มตัวไปข้างหน้า เหยียดศอกไปด้านหลังจนสุดแขนแล้วบีบหลังแขน"] },
+                    { name: "Concentration Curl (บีบค้าง 3 วิ + ลงช้า)", sets: 3, reps: "20 ครั้ง/ข้าง", muscle: "ลูกหนูหน้าแขน (Biceps Peak)", steps: ["นั่งชันศอกกับด้านในต้นขา ยกดัมเบล 1.6 กก. ขึ้นสุดแล้วบีบหน้าแขนค้างไว้ 3 วินาทีเต็ม", "ค่อยๆ ผ่อนลงช้าๆ จนสุดแขน"] },
+                    { name: "Triceps Kickback (ค้างสุดแขน 2 วิ)", sets: 3, reps: "20–25 ครั้ง/ข้าง", muscle: "หลังแขนคมชัด", steps: ["โน้มตัวไปข้างหน้า เหยียดดัมเบล 1.6 กก. ไปด้านหลังจนสุดแขน ค้าง 2 วินาทีทุกครั้ง"] },
                     { name: "Superman W-Pull", sets: 3, reps: "15 ครั้ง", muscle: "หลังบน & หลังล่าง", steps: ["นอนคว่ำ ยกอกขึ้น ดึงศอกมาข้างลำตัวเป็นรูปตัว W บีบสะบัก"] },
-                    { name: "Dumbbell Shrug (ยักไหล่)", sets: 3, reps: "20 ครั้ง", muscle: "กล้ามบ่า (Traps)", steps: ["ถือขวดน้ำข้างตัว ยักไหล่ขึ้นตรงๆ หาใบหู ค้าง 2 วิแล้วลดลง"] }
+                    { name: "Prone Y-T-W Raise (ถือดัมเบล 1.6 กก.)", sets: 3, reps: "12–15 ครั้ง", muscle: "หลังบน & ไหล่หลัง", steps: ["นอนคว่ำถือดัมเบล 1.6 กก. ยกแขนเป็นรูปตัว Y, T และ W สลับกันช้าๆ ท่านี้ 1.6 กก. โดนหลังบนหนักมาก"] }
                 ]
             },
             7: {
@@ -833,7 +909,7 @@
 
         function scaleRepsByPhase(repsStr, phase) {
             if (phase <= 1 || !repsStr) return repsStr;
-            if (repsStr.includes('นาที')) return repsStr;
+            if (repsStr.includes('นาที') && !repsStr.includes('วินาที')) return repsStr;
             const bonus = phase === 2 ? 3 : 6;
             // Scale ranges like "12–15 ครั้ง" or "15 ครั้ง"
             return repsStr.replace(/(\d+)/g, (m) => {
@@ -881,6 +957,7 @@
             updateTripCountdown();
             loadSettings();
             loadBodyMetrics();
+            loadDailyHabits();
             renderStats();
             const todayProgramDay = getCalendarDayIndex();
             selectedSessionTime = (new Date().getHours() < 12) ? "MORNING" : "EVENING";
@@ -1058,6 +1135,7 @@
                 e.preventDefault();
                 const reason = document.getElementById('textarea-skip-reason').value.trim();
                 if (reason) {
+                    logDailyActivity('SKIP', currentDayKey);
                     sendDataToGoogleSheets('SKIP', {
                         day: currentDayKey,
                         dayTitle: WORKOUT_PROGRAM[currentDayKey].title,
@@ -1088,7 +1166,12 @@
             });
 
             document.getElementById('btn-notify-toggle').addEventListener('click', () => setupNotificationPermission());
-            document.getElementById('btn-exercise-done').addEventListener('click', () => handleExerciseFinished());
+            document.getElementById('habit-sleep').addEventListener('click', () => toggleHabit('sleep'));
+            document.getElementById('habit-protein').addEventListener('click', () => toggleHabit('protein'));
+            document.getElementById('habit-water').addEventListener('click', () => toggleHabit('water'));
+            document.getElementById('btn-hold-timer-toggle').addEventListener('click', () => toggleHoldTimer());
+            document.getElementById('btn-tempo-pacer-toggle').addEventListener('click', () => toggleTempoPacer());
+            document.getElementById('btn-exercise-done').addEventListener('click', () => { stopInExerciseTimers(); handleExerciseFinished(); });
 
             document.getElementById('btn-add-10s').addEventListener('click', () => {
                 timerSecondsRemaining += 10; timerTotalDuration += 10; updateTimerDisplay();
@@ -1134,6 +1217,13 @@
                     try {
                         localStorage.setItem('workout_body_height', h);
                         localStorage.setItem('workout_body_weight', w);
+                        recordWeightHistory(w);
+                        sendDataToGoogleSheets('WEIGHT_LOG', {
+                            date: getTodayIsoKey(),
+                            heightCm: h,
+                            weightKg: w,
+                            bmi: (w / ((h / 100) * (h / 100))).toFixed(1)
+                        });
                     } catch (e) {}
                     updateBodyStatusAnalysis();
                     showToast('อัปเดตสัดส่วนและคำนวณแคลอรีใหม่แล้ว', 'success');
@@ -1184,6 +1274,8 @@
             document.getElementById('ex-target-muscle').innerText = ex.muscle;
             document.getElementById('ex-reps-count').innerText = scaleRepsByPhase(ex.reps, computedPhase);
             document.getElementById('ex-name').innerText = ex.name;
+            holdDefaultSec = detectHoldSeconds(scaleRepsByPhase(ex.reps, computedPhase));
+            stopInExerciseTimers();
 
             const ul = document.getElementById('ex-instructions');
             ul.innerHTML = '';
@@ -1263,7 +1355,9 @@
             renderStats();
             showScreen('screen-completed');
 
-            sendDataToGoogleSheets(activeWorkoutState.dayKey === 7 ? 'REST_DAY' : 'WORKOUT_COMPLETE', {
+            const actStatus = activeWorkoutState.dayKey === 7 ? 'REST_DAY' : 'WORKOUT_COMPLETE';
+            logDailyActivity(actStatus, activeWorkoutState.dayKey);
+            sendDataToGoogleSheets(actStatus, {
                 day: activeWorkoutState.dayKey,
                 dayTitle: WORKOUT_PROGRAM[activeWorkoutState.dayKey].title,
                 sessionTime: activeWorkoutState.sessionTime,
@@ -1386,7 +1480,7 @@
                     <input type="number" id="test-pushup" placeholder="จำนวนครั้ง" min="0" max="200" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-amber-300 font-bold focus:outline-none">
                 </div>
                 <div class="p-3 bg-slate-950 rounded-2xl border border-cyan-500/30 space-y-1.5">
-                    <div class="flex justify-between"><label class="font-bold text-white text-xs">2. Dumbbell Lateral Hold (ขวด 4-5 กก.)</label><span class="text-[10px] text-cyan-400">ความอึดไหล่ตัว V (วิ)</span></div>
+                    <div class="flex justify-between"><label class="font-bold text-white text-xs">2. Dumbbell Lateral Hold (ดัมเบล 1.6 กก.)</label><span class="text-[10px] text-cyan-400">ความอึดไหล่ตัว V (วิ)</span></div>
                     <input type="number" id="test-lateral" placeholder="วินาทีที่ค้างได้" min="0" max="300" required class="w-full bg-slate-900 border border-slate-700 rounded-xl p-2 text-xs text-cyan-300 font-bold focus:outline-none">
                 </div>
                 <div class="p-3 bg-slate-950 rounded-2xl border border-emerald-500/30 space-y-1.5">
@@ -1454,6 +1548,8 @@
 
             let completed = 0;
             try { completed = parseInt(localStorage.getItem('workout_completed_days') || '0'); } catch (e) {}
+            renderWeightChart();
+            renderConsistencyHeatmap();
             document.getElementById('body-analysis-text').innerHTML =
                 '• <strong>สัดส่วนปัจจุบัน:</strong> สูง ' + h + ' ซม. หนัก ' + w + ' กก. (BMI ' + bmi + ')<br>' +
                 '• <strong>เป้าหมาย 1 เมษายน (หุ่นตัว V สมส่วน ไม่ใหญ่เทอะทะ):</strong> ค่อยๆ เพิ่มกล้ามเนื้อลีนสู่ ~56–58 กก. โดยทานเกินเล็กน้อยที่ <strong>' + leanBulkCal.toLocaleString() + ' kcal/วัน</strong> และโปรตีน <strong>' + proteinGrams + ' กรัม/วัน</strong><br>' +
@@ -1471,6 +1567,292 @@
                     showToast("กรุณาอนุญาตการแจ้งเตือนในเบราว์เซอร์", "warning");
                 }
             });
+        }
+
+        // -------------------------------------------------------------
+        // Feature A: Daily 3-Pillar Recovery & Nutrition Checklist
+        // -------------------------------------------------------------
+        function getTodayIsoKey() {
+            const d = new Date();
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+
+        function loadDailyHabits() {
+            const key = 'vtaper_habits_' + getTodayIsoKey();
+            let habits = { sleep: false, protein: false, water: false };
+            try {
+                const raw = JSON.parse(localStorage.getItem(key));
+                if (raw && typeof raw === 'object') habits = raw;
+            } catch (e) {}
+            renderHabitsUI(habits);
+        }
+
+        function toggleHabit(type) {
+            const key = 'vtaper_habits_' + getTodayIsoKey();
+            let habits = { sleep: false, protein: false, water: false };
+            try {
+                const raw = JSON.parse(localStorage.getItem(key));
+                if (raw && typeof raw === 'object') habits = raw;
+            } catch (e) {}
+            habits[type] = !habits[type];
+            try { localStorage.setItem(key, JSON.stringify(habits)); } catch (e) {}
+            sendDataToGoogleSheets('HABIT_LOG', {
+                date: getTodayIsoKey(),
+                sleep8h: habits.sleep ? 'YES' : 'NO',
+                proteinOk: habits.protein ? 'YES' : 'NO',
+                water2L: habits.water ? 'YES' : 'NO'
+            });
+            renderHabitsUI(habits);
+            if (habits.sleep && habits.protein && habits.water) {
+                showToast('สุดยอด! วันนี้เก็บครบทั้ง นอน 8 ชม. + โปรตีน + น้ำ 2 ลิตรแล้ว!', 'success');
+            }
+        }
+
+        function renderHabitsUI(habits) {
+            const map = { sleep: 'habit-sleep', protein: 'habit-protein', water: 'habit-water' };
+            let count = 0;
+            Object.keys(map).forEach(k => {
+                const btn = document.getElementById(map[k]);
+                if (!btn) return;
+                if (habits[k]) {
+                    count++;
+                    btn.className = 'habit-btn py-2 px-1.5 rounded-xl border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 transition flex items-center justify-center space-x-1 shadow-sm';
+                } else {
+                    btn.className = 'habit-btn py-2 px-1.5 rounded-xl border border-slate-700 bg-slate-950 text-slate-400 hover:bg-slate-900 transition flex items-center justify-center space-x-1';
+                }
+            });
+            const lbl = document.getElementById('habit-progress-label');
+            if (lbl) {
+                lbl.innerText = count + '/3';
+                lbl.className = count === 3 ? 'text-[10px] font-bold text-emerald-400' : 'text-[10px] font-bold text-slate-400';
+            }
+        }
+
+        // -------------------------------------------------------------
+        // Feature B: In-Exercise Hold Timer & 1-2-4 Tempo Pacer
+        // -------------------------------------------------------------
+        let holdTimerId = null;
+        let holdSecondsLeft = 0;
+        let holdDefaultSec = 30;
+        let tempoTimerId = null;
+        let tempoTick = 0;
+
+        function detectHoldSeconds(repsStr) {
+            if (!repsStr) return 30;
+            const m = repsStr.match(/(\d+)\s*(?:วินาที|วิ)/);
+            return m ? parseInt(m[1], 10) : 30;
+        }
+
+        function stopInExerciseTimers() {
+            if (holdTimerId) { clearInterval(holdTimerId); holdTimerId = null; }
+            if (tempoTimerId) { clearInterval(tempoTimerId); tempoTimerId = null; }
+            const hb = document.getElementById('hold-timer-btn-text');
+            if (hb) hb.innerText = 'จับเวลาท่าค้าง (' + holdDefaultSec + ' วิ)';
+            const tb = document.getElementById('tempo-btn-text');
+            if (tb) tb.innerText = 'เปิดนับจังหวะ 1-2-4';
+            const pb = document.getElementById('tempo-phase-badge');
+            if (pb) {
+                pb.innerText = 'พร้อม';
+                pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400';
+            }
+        }
+
+        function toggleHoldTimer() {
+            if (holdTimerId) {
+                clearInterval(holdTimerId);
+                holdTimerId = null;
+                document.getElementById('hold-timer-btn-text').innerText = 'จับเวลาท่าค้าง (' + holdDefaultSec + ' วิ)';
+                return;
+            }
+            if (tempoTimerId) toggleTempoPacer();
+            holdSecondsLeft = holdDefaultSec;
+            document.getElementById('hold-timer-btn-text').innerText = 'เหลือ ' + holdSecondsLeft + ' วิ (กดหยุด)';
+            const pb = document.getElementById('tempo-phase-badge');
+            pb.innerText = 'กำลังค้างท่า...';
+            pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-300';
+
+            holdTimerId = setInterval(() => {
+                holdSecondsLeft--;
+                if (holdSecondsLeft <= 0) {
+                    clearInterval(holdTimerId);
+                    holdTimerId = null;
+                    playBeepSound(987, 0.35);
+                    triggerVibration();
+                    document.getElementById('hold-timer-btn-text').innerText = 'ครบเวลาแล้ว! (เริ่มใหม่)';
+                    pb.innerText = 'ครบเวลา!';
+                    pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-300';
+                } else {
+                    document.getElementById('hold-timer-btn-text').innerText = 'เหลือ ' + holdSecondsLeft + ' วิ (กดหยุด)';
+                }
+            }, 1000);
+        }
+
+        function toggleTempoPacer() {
+            if (tempoTimerId) {
+                clearInterval(tempoTimerId);
+                tempoTimerId = null;
+                document.getElementById('tempo-btn-text').innerText = 'เปิดนับจังหวะ 1-2-4';
+                const pb = document.getElementById('tempo-phase-badge');
+                pb.innerText = 'ปิดตัวนับ';
+                pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-slate-800 text-slate-400';
+                return;
+            }
+            if (holdTimerId) toggleHoldTimer();
+            tempoTick = 0;
+            document.getElementById('tempo-btn-text').innerText = 'หยุดนับจังหวะ';
+            runTempoStep();
+            tempoTimerId = setInterval(() => {
+                tempoTick = (tempoTick + 1) % 7;
+                runTempoStep();
+            }, 1000);
+        }
+
+        function runTempoStep() {
+            const pb = document.getElementById('tempo-phase-badge');
+            if (!pb) return;
+            if (tempoTick === 0) {
+                pb.innerText = '⬆️ ยกขึ้น (1 วิ)';
+                pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-orange-500/25 text-orange-300';
+                playBeepSound(784, 0.08);
+            } else if (tempoTick === 1 || tempoTick === 2) {
+                pb.innerText = '⏸️ ค้างไว้ (' + tempoTick + '/2 วิ)';
+                pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-amber-500/25 text-amber-300';
+                if (tempoTick === 1) playBeepSound(987, 0.06);
+            } else {
+                pb.innerText = '⬇️ ผ่อนช้า (' + (tempoTick - 2) + '/4 วิ)';
+                pb.className = 'text-[10px] font-bold px-2 py-0.5 rounded-lg bg-cyan-500/20 text-cyan-300';
+                if (tempoTick === 3) playBeepSound(523, 0.06);
+            }
+        }
+
+        // -------------------------------------------------------------
+        // Feature C: Weekly Weight History & SVG Sparkline
+        // -------------------------------------------------------------
+        function recordWeightHistory(w) {
+            const today = getTodayIsoKey();
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem('vtaper_weight_history')) || []; } catch (e) {}
+            if (!Array.isArray(list)) list = [];
+            const idx = list.findIndex(item => item.date === today);
+            if (idx >= 0) list[idx].weight = w;
+            else list.push({ date: today, weight: w });
+            list = list.slice(-12);
+            try { localStorage.setItem('vtaper_weight_history', JSON.stringify(list)); } catch (e) {}
+        }
+
+        function renderWeightChart() {
+            let list = [];
+            try { list = JSON.parse(localStorage.getItem('vtaper_weight_history')) || []; } catch (e) {}
+            const container = document.getElementById('weight-chart-container');
+            const badge = document.getElementById('weight-pace-badge');
+            if (!container || !badge) return;
+
+            if (!Array.isArray(list) || list.length === 0) {
+                const curW = parseFloat(document.getElementById('body-weight').value) || 54;
+                badge.innerText = 'ปัจจุบัน ' + curW + ' กก.';
+                return;
+            }
+
+            const firstW = list[0].weight;
+            const lastW = list[list.length - 1].weight;
+            const diff = (lastW - firstW).toFixed(1);
+            badge.innerText = (diff >= 0 ? '+' : '') + diff + ' กก. (สู่ 56–58)';
+
+            if (list.length === 1) {
+                container.innerHTML = '<div class="text-xs text-cyan-300 font-semibold">บันทึกจุดเริ่มต้นแล้ว: ' + lastW + ' กก. (' + list[0].date + ')</div>';
+                return;
+            }
+
+            const weights = list.map(i => i.weight);
+            const minW = Math.min(...weights) - 0.5;
+            const maxW = Math.max(...weights) + 0.5;
+            const span = Math.max(1, maxW - minW);
+            const W = 280, H = 70, pad = 10;
+
+            const points = list.map((item, idx) => {
+                const x = pad + (idx / (list.length - 1)) * (W - pad * 2);
+                const y = H - pad - ((item.weight - minW) / span) * (H - pad * 2);
+                return x.toFixed(1) + ',' + y.toFixed(1);
+            }).join(' ');
+
+            const circles = list.map((item, idx) => {
+                const x = pad + (idx / (list.length - 1)) * (W - pad * 2);
+                const y = H - pad - ((item.weight - minW) / span) * (H - pad * 2);
+                return '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="3.5" fill="#10b981" />';
+            }).join('');
+
+            container.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" class="w-full h-full">' +
+                '<polyline fill="none" stroke="#06b6d4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="' + points + '" />' +
+                circles + '</svg>';
+        }
+
+        // -------------------------------------------------------------
+        // Feature D: 28-Day Consistency Heatmap & Missed Muscle Nudge
+        // -------------------------------------------------------------
+        function logDailyActivity(status, dayNum) {
+            const today = getTodayIsoKey();
+            let log = {};
+            try { log = JSON.parse(localStorage.getItem('vtaper_activity_log')) || {}; } catch (e) {}
+            log[today] = { status: status, day: dayNum };
+            try { localStorage.setItem('vtaper_activity_log', JSON.stringify(log)); } catch (e) {}
+        }
+
+        function renderConsistencyHeatmap() {
+            const grid = document.getElementById('consistency-heatmap-grid');
+            const badge = document.getElementById('heatmap-streak-badge');
+            const nudge = document.getElementById('missed-muscle-nudge');
+            if (!grid) return;
+
+            let log = {};
+            try { log = JSON.parse(localStorage.getItem('vtaper_activity_log')) || {}; } catch (e) {}
+
+            grid.innerHTML = '';
+            let activeDays = 0;
+            const trainedDaysSet = new Set();
+            const now = new Date();
+
+            for (let i = 27; i >= 0; i--) {
+                const d = new Date(now);
+                d.setDate(now.getDate() - i);
+                const k = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+                const entry = log[k];
+                const cell = document.createElement('div');
+                let cls = 'h-6 rounded-md flex items-center justify-center text-[9px] font-bold ';
+                if (entry) {
+                    if (entry.status === 'WORKOUT_COMPLETE') {
+                        cls += 'bg-emerald-500/80 text-slate-950';
+                        activeDays++;
+                        trainedDaysSet.add(entry.day);
+                    } else if (entry.status === 'REST_DAY') {
+                        cls += 'bg-cyan-500/80 text-slate-950';
+                        activeDays++;
+                    } else {
+                        cls += 'bg-rose-500/70 text-white';
+                    }
+                } else {
+                    cls += 'bg-slate-800/80 text-slate-500';
+                }
+                cell.className = cls;
+                cell.innerText = d.getDate();
+                cell.title = k;
+                grid.appendChild(cell);
+            }
+
+            if (badge) badge.innerText = 'ฝึกแล้ว ' + activeDays + '/28 วัน';
+
+            if (nudge) {
+                const keyParts = [
+                    { day: 1, label: 'วัน 1 (ไหล่กว้าง/อกบน)' },
+                    { day: 2, label: 'วัน 2 (หลังกว้าง/ปีก)' }
+                ];
+                const missing = keyParts.filter(p => !trainedDaysSet.has(p.day));
+                if (activeDays > 0 && missing.length > 0) {
+                    nudge.classList.remove('hidden');
+                    nudge.innerText = '💡 แนะนำ: ช่วงที่ผ่านมาคุณยังไม่ได้เก็บ ' + missing.map(m => m.label).join(' และ ') + ' ซึ่งเป็นจุดหลักของหุ่นตัว V ครับ';
+                } else {
+                    nudge.classList.add('hidden');
+                }
+            }
         }
 
         function checkScheduledNotification() {
